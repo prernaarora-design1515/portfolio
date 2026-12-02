@@ -84,10 +84,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;border:1px solid var(--ink);transition:background .3s,color .3s,border-color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .btn.fill{background:var(--ink);color:var(--bg)}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.portrait{justify-self:end;width:min(100%,430px);aspect-ratio:4/5;border-radius:220px 220px 28px 28px;overflow:hidden;position:relative;margin:0;
+.portrait{justify-self:end;width:min(100%,390px);aspect-ratio:4/5;border-radius:220px 220px 28px 28px;overflow:hidden;position:relative;margin:0;
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;box-shadow:0 40px 80px -40px rgb(0 0 0 / .45)}
 .portrait{background:radial-gradient(70% 55% at 50% 32%,color-mix(in srgb,var(--accent) 70%,#fff) 0%,var(--accent) 70%)}
-.portrait img{width:100%;height:112%;object-fit:cover;object-position:50% 0;translate:0 var(--py,0px);display:block;filter:drop-shadow(0 14px 24px rgb(0 0 0 / .22))}
+.portrait img{width:100%;height:106%;object-fit:cover;object-position:50% 0;margin-top:4%;translate:0 var(--py,0px);display:block;filter:drop-shadow(0 14px 24px rgb(0 0 0 / .22))}
 .portrait .badge{position:absolute;left:16px;bottom:16px;background:var(--bg);color:var(--ink);border-radius:99px;padding:9px 15px;font-size:14px;display:flex;gap:9px;align-items:center}
 .dot{width:8px;height:8px;border-radius:50%;background:#2bb673;animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgb(43 182 115 / .55)}70%{box-shadow:0 0 0 10px rgb(43 182 115 / 0)}100%{box-shadow:0 0 0 0 rgb(43 182 115 / 0)}}
@@ -180,6 +180,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .band .eyebrow{color:var(--band-muted)}
 .band h2{font-family:var(--display);font-weight:400;font-size:var(--step-3);line-height:.95;letter-spacing:-.02em;margin:14px 0 0;max-width:15ch}
 .band h2 em{color:var(--accent)}
+.band-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);align-items:end}
+.snap{margin:0;justify-self:end;width:min(100%,420px);rotate:2.5deg;transition:rotate .5s cubic-bezier(.2,.8,.2,1)}
+.snap:hover{rotate:0deg}
+.snap img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -30px rgb(0 0 0 / .6)}
+.snap figcaption{margin-top:12px;font-size:14px;color:var(--band-muted);letter-spacing:.04em}
+@media (max-width:860px){.band-head{grid-template-columns:minmax(0,1fr)}.snap{justify-self:start;rotate:0deg}}
 .roles{list-style:none;margin:clamp(40px,7vh,70px) 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--band-ink) 18%,transparent)}
 .roles li{border-bottom:1px solid color-mix(in srgb,var(--band-ink) 18%,transparent)}
 .roles button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:clamp(20px,2.8vh,30px) 0}
@@ -270,7 +276,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </div>
     <figure class="portrait" id="portrait">
-      <img src="prerna.webp" alt="Prerna Arora, smiling" width="720" height="900">
+      <img src="prerna.webp" alt="Prerna Arora, smiling" width="336" height="420">
     </figure>
     <div class="scrollcue" aria-hidden="true"><i></i>Scroll</div>
   </section>
@@ -314,8 +320,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <section class="band" id="leadership" aria-labelledby="lead-h">
     <div class="pad">
-      <p class="eyebrow rv">Experience</p>
-      <h2 class="rv" id="lead-h">I grow things. <em>Mostly in education.</em></h2>
+      <div class="band-head">
+        <div><p class="eyebrow rv">Experience</p>
+        <h2 class="rv" id="lead-h">I grow things. <em>Mostly in education.</em></h2></div>
+        <figure class="snap rv"><img src="mesa.webp" alt="Prerna at Mesa School of Business, in a black blazer, beside the school's sign" width="720" height="640" loading="lazy"><figcaption>Now: PGP, Mesa School of Business</figcaption></figure>
+      </div>
       <ul class="roles" id="roles"></ul>
     </div>
   </section>
@@ -449,7 +458,7 @@ function onScroll(){
   if(wide()){ const r=reel.getBoundingClientRect(), total=Math.max(1,reel.offsetHeight-innerHeight), p=Math.min(1,Math.max(0,-r.top/total));
     row.style.transform=`translate3d(${-p*Math.max(0,row.scrollWidth-innerWidth)}px,0,0)`; bar.style.width=(p*100)+"%";
     cnt.textContent=`${String(Math.min(WORK.length,Math.floor(p*WORK.length)+1)).padStart(2,"0")} / ${String(WORK.length).padStart(2,"0")}`; }
-  portrait.style.setProperty("--py",(Math.min(y,700)*-0.07)+"px");
+  portrait.style.setProperty("--py",(Math.min(y,700)*-0.035)+"px");
   const sec=["contact","leadership","work","now"].find(id=>document.getElementById(id).getBoundingClientRect().top<innerHeight*.5)||"";
   document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current", String(a.dataset.nav===sec)));
 }
