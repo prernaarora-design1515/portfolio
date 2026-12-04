@@ -165,15 +165,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card .foot{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .card .go{display:flex;gap:16px}
 .card .go a{font-size:16px;text-underline-offset:4px;position:relative;z-index:1}
+.card .stretch{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.card .stretch:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.card.has-app{cursor:pointer}
+.card .open{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;transition:background .3s,color .3s,gap .3s}
+.card .open b{font-weight:400;transition:transform .3s}
+.card.has-app:hover .open{background:var(--accent);color:var(--on-accent);gap:12px}
+.card.has-app:hover .open b{transform:translate(2px,-2px)}
+.card .nolink{font-size:14px;color:var(--muted);border:1px dashed var(--line);padding:9px 14px;border-radius:99px}
 .card.end{background:transparent;box-shadow:none;border:1px dashed var(--line);justify-content:center;align-items:flex-start;gap:14px}
 
 /* lab grid */
 .lab{padding-block:clamp(70px,12vh,130px)}
 .lab ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:40px;border-top:1px solid var(--line)}
-.lab li{border-bottom:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;transition:padding .35s cubic-bezier(.2,.8,.2,1), color .3s}
-.lab li:hover{padding-left:14px;color:var(--accent)}
-.lab li strong{font-family:var(--display);font-weight:400;font-size:var(--step-2);line-height:1}
-.lab li span{font-size:15px;color:var(--muted);text-align:right}
+.lab li{border-bottom:1px solid var(--line)}
+.lab li a{padding:24px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-decoration:none;transition:padding .35s cubic-bezier(.2,.8,.2,1), color .3s}
+.lab li a:hover,.lab li a:focus-visible{padding-left:14px;color:var(--accent)}
+.lab li b{font-weight:400;display:inline-block;transition:transform .3s}
+.lab li a:hover b{transform:translate(3px,-3px)}
+.lab li a strong{font-family:var(--display);font-weight:400;font-size:var(--step-2);line-height:1}
+.lab li a span{font-size:15px;color:var(--muted);text-align:right}
 
 /* leadership band */
 .band{background:var(--band);color:var(--band-ink);border-radius:clamp(28px,4vw,56px);margin-inline:clamp(8px,1.2vw,18px);padding-block:clamp(80px,14vh,150px);transition:background .5s,color .5s}
@@ -314,7 +325,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </section>
 
   <section class="lab pad" id="lab" aria-labelledby="lab-h">
-    <p class="eyebrow" id="lab-h">Also built</p>
+    <p class="eyebrow" id="lab-h">Also built · tap to open</p>
     <ul id="labs"></ul>
   </section>
 
@@ -347,24 +358,25 @@ const INDUSTRIES = ["Ed-tech","Music & media","Events","Interior design","D2C gr
 
 const WORK = [
   { name:"Basil & Brass", industry:"Events", line:"An RSVP manager that reads every guest reply with AI and works out seats, plus-ones, VIPs and the waitlist.",
-    stat:"342", statLabel:"automated tests", links:[["Live","https://basil-brass-events.vercel.app"],["Code","https://github.com/prernaarora-design1515/basil-brass-events"]] },
+    stat:"342", statLabel:"automated tests", app:"https://basil-brass-events.vercel.app" },
   { name:"Aangan Call Qualifier", industry:"Interior design", line:"A voice agent answers every call, books the consultation and scores the lead before a designer picks up.",
-    stat:"24/7", statLabel:"calls answered", links:[["Code","https://github.com/prernaarora-design1515/aangan-call-qualifier"]] },
+    stat:"24/7", statLabel:"calls answered", app:"https://aangan-call-qualifier.vercel.app" },
   { name:"Freshroots Planner", industry:"D2C grocery", line:"Reorder rules on the SAP export, plain-English reasons from AI, and draft purchase orders the planner approves.",
-    stat:"1 click", statLabel:"from flag to draft order", links:[["Live","https://freshroots-demand-planner-eight.vercel.app"],["Code","https://github.com/prernaarora-design1515/freshroots-demand-planner"]] },
+    stat:"1 click", statLabel:"from flag to draft order", app:"https://freshroots-demand-planner-eight.vercel.app" },
   { name:"Lead Radar", industry:"B2B SaaS", line:"Researches a company's site, qualifies it with evidence, and drafts a cold email where every claim has a quote behind it.",
-    stat:"0", statLabel:"unsourced claims", links:[["Live","https://sprinto-outreach-lac.vercel.app"],["Code","https://github.com/prernaarora-design1515/sprinto-outreach"]] },
+    stat:"0", statLabel:"unsourced claims", app:"https://sprinto-outreach-lac.vercel.app" },
   { name:"Research Pulse", industry:"Research", line:"A Monday brief of the week's AI papers, scored and sorted, for a consultant tracking ten fields.",
-    stat:"10 min", statLabel:"to read the week", links:[["Code","https://github.com/prernaarora-design1515/research-pulse"]] },
+    stat:"10 min", statLabel:"to read the week", app:"https://research-pulse-sand.vercel.app" },
   { name:"Content Engine", industry:"Ed-tech", line:"One school case study becomes a blog, a carousel, a 60-second video and a podcast, all on brand. With Vansh Manglani.",
-    stat:"6", statLabel:"formats from one story", links:[] },
-  { name:"Meera Drafts Bot", industry:"Creators", line:"Send a rough note on Telegram, get back a post written in your own voice.",
-    stat:"1 msg", statLabel:"to a ready draft", links:[["Code","https://github.com/prernaarora-design1515/meera-drafts-bot"]] }
+    stat:"6", statLabel:"formats from one story", app:null },
+  { name:"Meera Drafts Bot", industry:"Creators", line:"Send a rough note on Telegram, get back a post written in your own voice. Lives inside Telegram, so there's no web page to open.",
+    stat:"1 msg", statLabel:"to a ready draft", app:null }
 ];
 
 const LAB = [
-  ["All In Capital tool","Venture capital"],["Kargo Hiring Dashboard","Hiring"],["TripWise","Travel"],
-  ["Movie Matchmaker","Entertainment"],["First-Principles Gym","Problem solving"],
+  ["All In Capital tool","Venture capital","https://allincapital-five.vercel.app"],["Kargo Hiring Dashboard","Hiring","https://kargo-hiring-dashboard-blush.vercel.app"],
+  ["TripWise","Travel","https://tripwise-cyan.vercel.app"],["Movie Matchmaker","Entertainment","https://movie-matchmaker-seven.vercel.app"],
+  ["First-Principles Gym","Problem solving","https://first-principles-gym-alpha.vercel.app"],
 ];
 
 const ROLES = [
@@ -409,14 +421,14 @@ track.innerHTML = seq + `<span aria-hidden="true" hidden></span>` + seq.replace(
 
 /* work cards */
 $("#row").innerHTML = WORK.map((w,i)=>`
-  <article class="card" tabindex="0" aria-label="${esc(w.name)}, ${esc(w.industry)}">
+  <article class="card${w.app?" has-app":""}">${w.app?`<a class="stretch" href="${esc(w.app)}" target="_blank" rel="noopener" aria-label="Open ${esc(w.name)} (live app, opens in a new tab)"></a>`:""}
     <div class="top"><span class="chip">${esc(w.industry)}</span><span class="idx">${String(i+1).padStart(2,"0")}</span></div>
     <div><h3>${esc(w.name)}</h3><p>${esc(w.line)}</p></div>
     <div class="foot"><div class="stat">${esc(w.stat)}<small>${esc(w.statLabel)}</small></div>
-      <div class="go">${w.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div></div>
+      ${w.app?`<span class="open" aria-hidden="true">Open app <b>↗</b></span>`:`<span class="nolink">${w.name==="Meera Drafts Bot"?"Telegram bot":"Case project"}</span>`}</div>
   </article>`).join("") + `<article class="card end"><p class="eyebrow">And counting</p><h3>${LAB.length} more<br>just below ↓</h3></article>`;
 
-$("#labs").innerHTML = LAB.map(([n,i])=>`<li><strong>${esc(n)}</strong><span>${esc(i)}</span></li>`).join("");
+$("#labs").innerHTML = LAB.map(([n,i,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><strong>${esc(n)}</strong><span>${esc(i)} <b aria-hidden="true">↗</b></span></a></li>`).join("");
 
 $("#roles").innerHTML = ROLES.map((r,i)=>`<li${i===0?' class="open"':""}><button type="button" aria-expanded="${i===0}" aria-controls="role-${i}">
   <span class="t">${esc(r.t)}</span><span class="r">${esc(r.r)}<span class="pm" aria-hidden="true">+</span></span></button>
@@ -476,7 +488,7 @@ addEventListener("pointermove",e=>{
   root.style.setProperty("--hx", (innerWidth-e.clientX*.6)+"px"); root.style.setProperty("--hy", (innerHeight-e.clientY*.6)+"px");
   if(fine){ cur.style.left=e.clientX+"px"; cur.style.top=e.clientY+"px"; }
 },{passive:true});
-document.addEventListener("pointerover",e=>{ if(!fine) return; const a=e.target.closest(".card a");
+document.addEventListener("pointerover",e=>{ if(!fine) return; const a=e.target.closest(".card.has-app, .lab li a");
   cur.classList.toggle("big", !!a); cur.textContent = a ? "Open ↗" : ""; });
 if(!reduce && fine){
   document.querySelectorAll(".card:not(.end), #portrait").forEach(el=>{
